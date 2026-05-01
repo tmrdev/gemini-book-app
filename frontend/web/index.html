@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A PWA-optimized Flutter app with Google Sign-In.">
+
+  <!-- PWA Specific Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Flutter PWA">
+  <meta name="theme-color" content="#2196f3">
+
+  <!-- Google Identity Services (GIS) Meta Tag for Web Sign-In -->
+  <meta name="google-signin-client_id" content="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com">
+
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Flutter Fullstack App</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Load Flutter Engine -->
+  <script src="flutter.js" defer></script>
+</head>
+<body>
+  <script>
+    window.addEventListener('load', function(ev) {
+      // Modern Flutter bootstrap sequence
+      // We check for the loader and use a small delay if not yet initialized
+      const initializeFlutter = () => {
+        if (typeof _flutter === 'undefined') {
+          console.warn('Flutter loader not found yet, retrying...');
+          setTimeout(initializeFlutter, 100);
+          return;
+        }
+
+        _flutter.loader.loadEntrypoint({
+          serviceWorker: {
+            serviceWorkerVersion: typeof serviceWorkerVersion !== 'undefined' ? serviceWorkerVersion : null,
+          },
+          onEntrypointLoaded: function(engineInitializer) {
+            engineInitializer.initializeEngine().then(function(appRunner) {
+              appRunner.runApp();
+            });
+          }
+        });
+      };
+
+      initializeFlutter();
+    });
+  </script>
+</body>
+</html>

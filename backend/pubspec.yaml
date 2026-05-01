@@ -1,0 +1,16 @@
+name: backend
+description: A Dart Frog backend server connecting to PostgreSQL.
+version: 1.0.0+1
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  dart_frog: ^1.2.0
+  postgres: ^3.4.0 # Using Postgres 3.x for native connection pooling
+  uuid: ^4.3.3
+
+dev_dependencies:
+  mocktail: ^1.0.0
+  test: ^1.24.0
